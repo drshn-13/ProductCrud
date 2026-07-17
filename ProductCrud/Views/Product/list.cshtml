@@ -1,0 +1,160 @@
+﻿@model List<ProductCrud.Models.Products>
+<div>
+    <input type="hidden" id="ProductID" />
+</div>
+<div class="row userHIDE">
+    <div class="col-3">
+        <label class="form-label userHIDE">ProductName</label>
+        <input class="form-control userHIDE" id="ProductName" />
+    </div>
+    <div class="col-3">
+        <label class="form-label userHIDE">ProductDes</label>
+        <input class="form-control userHIDE" id="ProductDes" />
+    </div>
+    <div class="col-3">
+        <label class="form-label userHIDE">ProductPrice</label>
+        <input class="form-control userHIDE" id="ProductPrice" />
+    </div>
+    <div class="col-3">
+        <label class="form-label userHIDE">PakDate</label>
+        <input class="form-control userHIDE" id="PakDate" type="date" />
+    </div>
+    <div class="col-3">
+        <label class="form-label userHIDE">ExpDate</label>
+        <input class="form-control userHIDE" id="ExpDate" type="date" />
+    </div>
+    <div class="col-3">
+        <button class="btn btn-primary mt-4 Save" id="AddProject" onclick="Save()" type="button">Add Project</button>
+    </div>
+</div>
+<hr />
+
+<h1> Product Main Table</h1>
+<div>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    ProductName
+                </th>
+                <th>
+                    ProductDes
+                </th>
+                <th>
+                    ProductPrice
+                </th>
+                <th>
+                    PakDate
+                </th>
+                <th>
+                    ExpDate
+                </th>
+                <th class="action">
+                    Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.ProductName
+                    </td>
+                    <td>
+                        @item.ProductDes
+                    </td>
+                    <td>
+                        @item.ProductPrice
+                    </td>
+                    <td>
+                        @item.PakDate
+                    </td>
+                    <td>
+                        @item.ExpDate
+                    </td>
+                    <td class="action">
+                        <button class="btn btn-primary Edit" type="button" onclick="edit(@item.ProductID)">
+                            Edit
+                        </button>
+                        <button class="btn btn-primary delete" onclick="Delete(@item.ProductID)">
+                            Delete
+                        </button>
+                        
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+    <hr />
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-danger">Log Out</button>
+    </form>
+    @section Scripts
+    {
+        <script>
+            function Save(){
+                      if($("#ProductID").val()>0)
+                {
+                   var url='/Product/Update'
+
+                }
+                else
+                {
+                    url='/Product/Save'
+                }
+                var data={
+                    ProductID:$("#ProductID").val(),
+                    ProductName:$("#ProductName").val(),
+                    ProductDes:$("#ProductDes").val(),
+                    ProductPrice:$("#ProductPrice").val(),
+                    PakDate:$("#PakDate").val(),
+                    ExpDate:$("#ExpDate").val(),
+                    
+                
+                };
+                console.log("product--",data);
+                 $.ajax({
+                        url:url,
+                        type:'POST',
+                        data:data,
+                        
+                    
+                        success: function(response){
+                           alert(response.message);
+                           location.reload();
+                          // window.location.href = "/Invoice/List"
+                        }
+
+                    })
+            };
+            function edit(id){
+                $.ajax({
+                    url:'/Product/GetProduct',
+                    type:'GET',
+                    data:{id:id},
+                    success : function (res){
+                        console.log("product--",res);
+                     $("#ProductID").val(res.productID),
+                     $("#ProductName").val(res.productName),
+                     $("#ProductDes").val(res.productDes),
+                     $("#ProductPrice").val(res.productPrice),
+                     $("#PakDate").val(res.pakDate),
+                     $("#ExpDate").val(res.expDate)
+                    }
+                });
+                   
+            };
+            function Delete (id){
+                $.ajax({
+                    url:'/Product/delete',
+                     type:'POST',
+                    data:{id:id},
+                    success : function (res){
+                    alert(res.message);
+                    location.reload();
+                }
+            });
+            }
+        </script>
+    }

@@ -1,0 +1,54 @@
+﻿@model ProductCrud.Models.UserRoleDTO
+
+<div class="container justify-content-center">
+    <div class="col-md-3">
+        <label class="form-label">UserName</label>
+        <input class="form-control" id="UserName" />
+    </div>
+<div class="col-md-3">
+        <label class="form-label">UserEmail</label>
+        <input class="form-control" id="UserEmail" />
+    </div>
+<div class="col-md-3">
+        <label class="form-label">Password</label>
+        <input class="form-control" id="Password"  />
+    </div>
+<div class="col-md-3">
+        <label class="form-label">Role</label>
+        <select class="form-select" id="Role">
+            <option value="">Select Role</option>
+            <option value="Admin">Admin</option>
+            <option value="SuperAdmin">SuperAdmin</option>
+            <option value="User">User</option>
+            </select>
+</div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" type="button" onclick="Save()">
+            Register
+        </button>
+    </div>
+    <div>
+        <label class="form-label">Already user..? Go To Login</label>
+        <a asp-controller="Account" asp-action="login" class="btn btn-primary">Login</a>
+    </div>
+</div>
+   @section Scripts{
+    <script>
+        function Save() { var data = {
+            UserName : $("#UserName").val(),
+            UserEmail : $("#UserEmail").val(),
+            Passwords : $("#Password").val(),
+            RolesOFUser : $("#Role").val()}
+            $.ajax({
+                url: '/Account/Registration',
+                type: 'POST',
+                data: data,
+                success: function (response) {
+                    alert(response.message);
+                    location.reload();
+                }
+            });
+        }
+    </script>
+   }
+    

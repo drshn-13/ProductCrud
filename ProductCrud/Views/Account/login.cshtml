@@ -1,0 +1,19 @@
+﻿@model ProductCrud.Models.UserRoleDTO
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Email</label>
+            <input class="form-control " asp-for="UserEmail" id="UserEmail" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">password</label>
+            <input class="form-control" asp-for="Passwords" id="Password" />
+        </div>
+    </div>
+    <div class="justify-content-center">
+        <button class="btn btn-primary" type="submit" asp-controller="Account" asp-action="login">Login</button>
+
+    </div>
+
+</form>
